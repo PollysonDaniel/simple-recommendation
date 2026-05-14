@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="description" content="AI-powered movie recommendation system using content-based filtering">
+    <title>🎬 CineMatch AI | Smart Movie Recommendations</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="nav-brand">
+                <span class="brand-icon">🎬</span>
+                <span class="brand-name">CineMatch<span class="brand-highlight">MOVIES</span></span>
+            </div>
+            <div class="nav-links">
+                <a href="#" class="nav-link active">Recommendations</a>
+                <a href="#" class="nav-link">Movies</a>
+                <a href="#" class="nav-link">About</a>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+        </nav>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    Find Your Next<br>
+                    <span class="hero-gradient">Favorite Movie</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Rate movies you love and we will recommend similar content based on 
+                    genres, directors, and features using content-based filtering.
+                </p>
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <span class="stat-number" id="movieCount">0</span>
+                        <span class="stat-label">Movies</span>
+                    </div>
+                    <div class="hero-stat">
+                        <span class="stat-number" id="ratedCount">0</span>
+                        <span class="stat-label">Rated</span>
+                    </div>
+                    <div class="hero-stat">
+                        <span class="stat-number" id="recCount">0</span>
+                        <span class="stat-label">Recommendations</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-shape"></div>
+        </section>
+
+        <!-- Main Content -->
+        <div class="main-grid">
+            <!-- Left: Rating Section -->
+            <div class="rating-section-card">
+                <div class="section-header">
+                    <h2>⭐ Rate Movies</h2>
+                    <p>Click on stars to rate movies you've watched (1-5 stars)</p>
+                    <div class="filter-bar">
+                        <input type="text" id="searchMovies" placeholder="🔍 Search movies..." class="search-input">
+                        <select id="genreFilter" class="genre-select">
+                            <option value="all">All Genres</option>
+                            <option value="Action">Action</option>
+                            <option value="Comedy">Comedy</option>
+                            <option value="Drama">Drama</option>
+                            <option value="Sci-Fi">Sci-Fi</option>
+                            <option value="Thriller">Thriller</option>
+                            <option value="Crime">Crime</option>
+                            <option value="Adventure">Adventure</option>
+                            <option value="Animation">Animation</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="movies-grid" id="moviesGrid"></div>
+                
+                <div class="action-buttons">
+                    <button id="getRecommendationsBtn" class="btn btn-primary">
+                        <span>✨</span> Get Personalized Recommendations
+                    </button>
+                    <button id="resetBtn" class="btn btn-secondary">
+                        <span>🔄</span> Reset All Ratings
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right: Recommendations Section -->
+            <div class="recommendations-card">
+                <div class="section-header">
+                    <h2>🎯 For You</h2>
+                    <p>AI-powered recommendations based on your taste</p>
+                </div>
+                
+                <div class="recommendations-container" id="recommendationsContainer">
+                    <div class="empty-state">
+                        <div class="empty-icon">🎬</div>
+                        <h3>No Recommendations Yet</h3>
+                        <p>Rate at least 3 movies (3+ stars) to get personalized recommendations</p>
+                        <button id="sampleRatingsBtn" class="btn btn-outline">📊 Load Sample Ratings</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- How It Works Section -->
+        <section class="how-it-works">
+            <h2 class="section-title">How It Works</h2>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">01</div>
+                    <div class="step-icon">⭐</div>
+                    <h3>Rate Movies</h3>
+                    <p>Rate movies you've watched using our 5-star rating system</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">02</div>
+                    <div class="step-icon">🧠</div>
+                    <h3>AI Analysis</h3>
+                    <p>Our algorithm analyzes genres, directors, and features</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">03</div>
+                    <div class="step-icon">🎯</div>
+                    <h3>Get Matches</h3>
+                    <p>Receive personalized movie recommendations</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <span class="brand-icon">🎬</span>
+                    <span>CineMatchAI</span>
+                </div>
+                <p class="footer-text">Content-based filtering recommendation system | Built by Pollyson Daniel</p>
+                <div class="footer-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Contact</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
